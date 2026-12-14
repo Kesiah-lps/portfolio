@@ -10,7 +10,7 @@ function settleHash() {
   const go = () => {
     const el = document.getElementById(id);
     if (!el) return;
-    const y = el.getBoundingClientRect().top + window.scrollY - 96;
+    const y = el.getBoundingClientRect().top + window.scrollY - 72;
     const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
     if (lenis) lenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
   };
@@ -20,7 +20,7 @@ function settleHash() {
 export default function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { settleHash(); return; }
-    const lenis = new Lenis({ duration: 1.1, smoothWheel: true, anchors: { offset: -96 } });
+    const lenis = new Lenis({ duration: 1.1, smoothWheel: true, anchors: { offset: -72 } });
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     let raf = 0;
     const loop = (t: number) => { lenis.raf(t); raf = requestAnimationFrame(loop); };

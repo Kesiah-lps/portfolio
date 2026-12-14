@@ -8,7 +8,7 @@
    ───────────────────────────────────────────────────────────── */
 :root {
   --era: #f5c26b;
-  --hud-h: 5.4rem;
+  --hud-h: 3.6rem;
   color-scheme: dark;
 }
 
@@ -39,10 +39,6 @@ body.intro-lock { overflow: hidden; }
   border-radius: 6px;
 }
 
-/* Curseur personnalisé : seulement avec une souris */
-@media (hover: hover) and (pointer: fine) {
-  body.custom-cursor, body.custom-cursor a, body.custom-cursor button { cursor: none; }
-}
 
 @layer components {
   .container-era { @apply mx-auto w-full max-w-6xl pl-11 pr-5 md:pl-28 md:pr-10; }
@@ -91,11 +87,6 @@ html.no-js [data-reveal] { opacity: 1; transform: none; }
 @keyframes wave { from { transform: scale(0.2); opacity: 0.9; } to { transform: scale(3.2); opacity: 0; } }
 .signal-wave { animation: wave 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
 
-/* Ticker défilant */
-@keyframes ticker { to { transform: translateX(-50%); } }
-.ticker-track { animation: ticker 60s linear infinite; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
-
 /* Mode trou noir (easter egg) */
 @keyframes blackhole {
   0% { transform: none; filter: none; }
@@ -109,7 +100,7 @@ html.no-js [data-reveal] { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
   [data-reveal] { transform: none; transition: opacity 0.6s; }
-  .orbit, .orbit .planet-inner, .galaxy-spin, .ticker-track { animation: none !important; }
+  .orbit, .orbit .planet-inner, .galaxy-spin { animation: none !important; }
 }
 
 /* Impression (mode recruteur) */

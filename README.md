@@ -122,8 +122,7 @@ git push
 
 **Éléments transverses**
 - **Le Fil** : une courbe de prix générée par un processus d'Ornstein-Uhlenbeck, qui se dessine au défilement.
-- **Le HUD** : âge de l'univers, ère en cours, horloges de Paris, Londres, New York et Tokyo.
-- **Le ticker** : des prix **simulés**, signalés comme tels.
+- **Le HUD** : âge de l'univers et ère en cours.
 - **La mini-carte** des ères.
 - **Le son**, désactivé par défaut.
 

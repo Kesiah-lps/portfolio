@@ -75,10 +75,10 @@ export default function Hero({ lang, ui }: { lang: Lang; ui: UI }) {
         <Link href={`/${lang}/brief/`} className="mt-5 font-mono text-xs text-ink-faint underline-offset-4 hover:text-bang-gold hover:underline" style={fade(show.rest, 400)}>
           ⚡ {ui.recruiterLong}
         </Link>
-      </div>
-      <div aria-hidden className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.15em] text-ink-faint" style={fade(show.rest, 600)}>
-        {ui.scroll}
-        <span className="block h-10 w-px animate-pulse bg-gradient-to-b from-[var(--era)] to-transparent" />
+        <div aria-hidden className="mt-14 flex flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.15em] text-ink-faint" style={fade(show.rest, 600)}>
+          {ui.scroll}
+          <span className="block h-10 w-px animate-pulse bg-gradient-to-b from-[var(--era)] to-transparent" />
+        </div>
       </div>
     </section>
   );

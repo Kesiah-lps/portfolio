@@ -6,7 +6,7 @@ export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
   const lenis = (window as unknown as { __lenis?: LenisLike }).__lenis;
-  const offset = -96;
+  const offset = -72;
   if (lenis) lenis.scrollTo(el, { offset });
   else el.scrollIntoView({ behavior: "smooth", block: "start" });
   history.replaceState(null, "", `#${id}`);

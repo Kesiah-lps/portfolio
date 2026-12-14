@@ -1,15 +1,13 @@
 "use client";
-// HUD de cockpit : ère en cours, âge de l'univers, horloges des marchés,
+// HUD de cockpit : ère en cours, âge de l'univers,
 // langue, son, terminal et mode « Recruteur pressé ». Toujours accessible.
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { cosmos, useCosmos } from "@/lib/store";
 import { eras, formatAge } from "@/content/eras";
-import { markets, marketTime } from "@/lib/markets";
 import { scrollToId } from "@/lib/nav";
 import type { Lang } from "@/content/types";
 import type { UI } from "@/content/ui";
-import Ticker from "./Ticker";
 
 /** Âge de l'univers interpolé (en échelle logarithmique) entre deux ères */
 function ageAt(era: number, p: number) {
@@ -36,7 +34,6 @@ export default function Hud({ lang, ui }: { lang: Lang; ui: UI }) {
   const sound = useCosmos((s) => s.sound);
   const ageRef = useRef<HTMLSpanElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
-  const [clock, setClock] = useState<{ code: string; label: string; open: boolean }[]>([]);
   const [menu, setMenu] = useState(false);
   const other = lang === "fr" ? "en" : "fr";
 
@@ -48,14 +45,6 @@ export default function Hud({ lang, ui }: { lang: Lang; ui: UI }) {
       if (barRef.current) barRef.current.style.transform = `scaleX(${s.progress})`;
     });
   }, [lang]);
-
-  // Horloges des marchés, rafraîchies toutes les 20 s
-  useEffect(() => {
-    const tick = () => setClock(markets.map((m) => ({ code: m.code, ...marketTime(m) })));
-    tick();
-    const id = setInterval(tick, 20000);
-    return () => clearInterval(id);
-  }, []);
 
   // Fermer le menu mobile avec Échap
   useEffect(() => {
@@ -88,18 +77,6 @@ export default function Hud({ lang, ui }: { lang: Lang; ui: UI }) {
           <span ref={ageRef} className="text-xs tabular-nums text-ink">0 s</span>
         </div>
 
-        {/* Horloges des marchés */}
-        <ul className="hidden shrink-0 gap-3 font-mono text-[10px] xl:flex" aria-label={ui.markets}>
-          {clock.map((c) => (
-            <li key={c.code} className="flex items-center gap-1" title={`${c.code} ${c.open ? ui.open : ui.closed}`}>
-              <span className={`h-1.5 w-1.5 rounded-full ${c.open ? "bg-up shadow-[0_0_6px_#34D399]" : "bg-ink-faint"}`} aria-hidden />
-              <span className="text-ink-faint">{c.code}</span>
-              <span className="tabular-nums text-ink-dim">{c.label}</span>
-              <span className="sr-only">{c.open ? ui.open : ui.closed}</span>
-            </li>
-          ))}
-        </ul>
-
         <div className="flex shrink-0 items-center gap-1">
           <a href={`/${other}/`} onClick={(e) => { e.preventDefault(); try { localStorage.setItem("lang", other); } catch {} location.href = `/${other}/${location.hash}`; }} className="rounded-md px-2 py-1 font-mono text-xs text-ink-dim hover:text-white" aria-label={ui.language} hrefLang={other}>
             {ui.switchTo}
@@ -125,7 +102,6 @@ export default function Hud({ lang, ui }: { lang: Lang; ui: UI }) {
       {/* Barre de progression du voyage */}
       <div className="h-px w-full bg-space-line"><div ref={barRef} className="h-px origin-left bg-[var(--era)]" style={{ transform: "scaleX(0)" }} /></div>
 
-      <div className="hidden sm:block"><Ticker label={ui.simulated} title={ui.simulatedTicker} /></div>
 
       {/* Menu mobile : toutes les ères */}
       {menu && (
