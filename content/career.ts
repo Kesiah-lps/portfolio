@@ -54,7 +54,8 @@ export const selfStudy = {
   // Sources : ajoute ici le second livre et tes autres ressources (une ligne chacun)
   sources: [
     { name: "Mathematics for Machine Learning", by: "Deisenroth, Faisal & Ong" },
-    // { name: "Titre du second livre", by: "Auteur" },
+    { name: "The Elements of Quantitative Investing", by: "Giuseppe A. Paleologo" },
+    // { name: "Autre source", by: "Auteur" },
   ],
   otherSources: { fr: "et d'autres ressources", en: "and other resources" } as L,
   // La méthode, en trois temps
