@@ -98,5 +98,5 @@ export const learning: L[] = [
   { fr: "Optimisation convexe (Markowitz sous contraintes)", en: "Convex optimisation (constrained Markowitz)" },
   { fr: "Filtre de Kalman", en: "Kalman filter" },
   { fr: "ACP & modèles factoriels", en: "PCA & factor models" },
-  { fr: "Modèles stochastiques & LLM (projet P2I)", en: "Stochastic models & LLMs (P2I project)" },
+  { fr: "Simulation de marché & agents IA (projet P2I)", en: "Market simulation & AI agents (P2I project)" },
 ];

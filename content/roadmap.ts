@@ -9,7 +9,7 @@ import type { L, RoadmapStatus } from "./types";
 // ─────────────────────────────────────────────────────────────
 
 export type Step = { title: L; status: RoadmapStatus; progress?: number; link?: string };
-export type Track = { id: string; color: string; title: L; why: L; horizon: L; steps: Step[] };
+export type Track = { id: string; color: string; title: L; question?: L; why: L; horizon: L; steps: Step[] };
 
 export const tracks: Track[] = [
   {
@@ -47,14 +47,22 @@ export const tracks: Track[] = [
   {
     id: "research",
     color: "#D946EF",
-    title: { fr: "Recherche", en: "Research" },
-    why: {
-      fr: "Aller au-delà des exercices : un projet d'école de grande taille, puis un travail écrit relu par des experts.",
-      en: "Go beyond exercises: a large school project, then a written piece reviewed by experts.",
+    title: { fr: "Projet P2I : à contre-courant des IA de trading", en: "P2I project: against the AI trading herd" },
+    question: {
+      fr: "Quand les IA de trading réagissent toutes de la même façon, un agent à contre-courant peut-il distinguer la panique du troupeau d'une vraie mauvaise nouvelle ?",
+      en: "When trading AIs all react the same way, can a contrarian agent tell herd panic from genuinely bad news?",
     },
-    horizon: { fr: "2026–2027", en: "2026–2027" },
+    why: {
+      fr: "Projet de recherche de 2e année à l'ENSC, sur les GPU de la salle IA de l'école. Dans un marché simulé, la vraie valeur de l'actif est connue : on sait donc si chaque chute est justifiée.",
+      en: "Second-year research project at ENSC, on the school's AI-lab GPUs. In a simulated market the asset's true value is known, so every drop can be labelled as justified or not.",
+    },
+    horizon: { fr: "Janvier – avril 2027", en: "January – April 2027" },
     steps: [
-      { title: { fr: "Projet P2I ENSC : modèles stochastiques appuyés par des LLM, dans la salle IA de l'école", en: "ENSC P2I project: stochastic models supported by LLMs, in the school's AI lab" }, status: "planned" },
+      { title: { fr: "Marché simulé (carnet d'ordres, sauts de Merton) validé sur les faits stylisés réels", en: "Simulated market (order book, Merton jumps) validated on real stylised facts" }, status: "planned" },
+      { title: { fr: "Troupeau d'agents IA d'homogénéité variable, jusqu'à des agents pilotés par un même modèle de langage", en: "Herd of AI agents with varying homogeneity, up to agents driven by the same language model" }, status: "planned" },
+      { title: { fr: "Agent à contre-courant : détecter la surréaction sans voir la valeur fondamentale", en: "Contrarian agent: detect overreaction without seeing fundamental value" }, status: "planned" },
+      { title: { fr: "Transfert vers le réel : krachs éclairs crypto, backtest après frais, paper trading", en: "Transfer to real data: crypto flash crashes, after-cost backtest, paper trading" }, status: "planned" },
+      { title: { fr: "Soutenance, rapport et article court au format conférence", en: "Defence, report and short conference-style paper" }, status: "planned" },
     ],
   },
 ];

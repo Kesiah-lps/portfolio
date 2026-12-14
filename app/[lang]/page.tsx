@@ -66,7 +66,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <Era n={5} lang={lang}><Experience lang={lang} ui={ui} /></Era>
         <Era n={6} lang={lang}><Projects lang={lang} ui={ui} /></Era>
         <Era n={7} lang={lang}><Lab lang={lang} ui={ui} /></Era>
-        <Era n={8} lang={lang} subtitle={lang === "fr" ? "L'univers continue de s'étendre. Objectif : tout livrer d'ici fin janvier 2027." : "The universe keeps expanding. Goal: ship everything by the end of January 2027."}>
+        <Era n={8} lang={lang} subtitle={lang === "fr" ? "L'univers continue de s'étendre : deux chantiers d'ici fin janvier 2027, puis un projet de recherche jusqu'en avril." : "The universe keeps expanding: two tracks by the end of January 2027, then a research project through April."}>
           <Roadmap lang={lang} ui={ui} />
         </Era>
         <Era n={9} lang={lang} subtitle={ui.signalTitle}><Contact lang={lang} ui={ui} /></Era>

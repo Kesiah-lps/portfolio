@@ -11,12 +11,13 @@ const COLOR: Record<RoadmapStatus, string> = { launched: "text-up", "in-progress
 export default function Roadmap({ lang, ui }: { lang: Lang; ui: UI }) {
   return (
     <div>
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-5 lg:grid-cols-2">
         {tracks.map((tr) => (
-          <article key={tr.id} className="panel relative flex flex-col overflow-hidden p-6" data-reveal>
+          <article key={tr.id} className={`panel relative flex flex-col overflow-hidden p-6 ${tr.id === "research" ? "lg:col-span-2" : ""}`} data-reveal>
             <span aria-hidden className="absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-30" style={{ background: `radial-gradient(circle, ${tr.color}, transparent 65%)` }} />
             <p className="font-mono text-[11px]" style={{ color: tr.color }}>{tr.horizon[lang]}</p>
             <h3 className="mt-1 font-display text-xl font-semibold text-white">{tr.title[lang]}</h3>
+            {tr.question && <p className="mt-3 font-display text-base leading-snug text-white">« {tr.question[lang]} »</p>}
             <p className="mt-2 text-sm leading-relaxed text-ink-dim">{tr.why[lang]}</p>
             <ol className="mt-5 space-y-3 border-t border-space-line pt-4">
               {tr.steps.map((s) => (
