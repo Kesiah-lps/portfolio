@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   Variables globales. --era est mise à jour par le ScrollTracker
+   selon l'ère visible : tous les accents suivent l'âge de l'univers.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --era: #f5c26b;
+  --hud-h: 5.4rem;
+  color-scheme: dark;
+}
+
+html {
+  background: #07080d;
+  scroll-padding-top: calc(var(--hud-h) + 1.5rem);
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  @apply bg-space font-sans text-ink antialiased;
+  overflow-x: hidden;
+}
+
+/* Lien direct vers une section ou intro déjà vue : pas d'écran d'entrée */
+html.no-intro .intro, html.no-js .intro { display: none; }
+
+/* Pendant l'intro, on bloque le défilement */
+body.intro-lock { overflow: hidden; }
+
+::selection { background: color-mix(in srgb, var(--era) 45%, transparent); color: #fff; }
+
+/* Focus clavier toujours visible (accessibilité) */
+:focus-visible {
+  outline: 2px solid var(--era);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Curseur personnalisé : seulement avec une souris */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor, body.custom-cursor a, body.custom-cursor button { cursor: none; }
+}
+
+@layer components {
+  .container-era { @apply mx-auto w-full max-w-6xl pl-11 pr-5 md:pl-28 md:pr-10; }
+  .era-label { @apply font-mono text-xs uppercase tracking-[0.12em]; color: var(--era); }
+  .h-era { @apply font-display text-3xl font-semibold leading-tight text-white md:text-5xl; }
+  .panel {
+    @apply rounded-2xl border border-space-line bg-space-panel/70 backdrop-blur-md;
+  }
+  .chip { @apply inline-flex items-center rounded-full border border-space-line bg-white/[0.03] px-3 py-1 font-mono text-xs text-ink-dim; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition;
+  }
+  .btn-primary { @apply btn bg-bang-gold text-space hover:bg-bang-white; }
+  .btn-ghost { @apply btn border border-white/15 text-ink hover:border-white/40 hover:bg-white/5; }
+  .link { @apply underline decoration-white/30 underline-offset-4 transition hover:decoration-[var(--era)]; }
+}
+
+/* Apparition des blocs au défilement (désactivée en mouvement réduit) */
+[data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+[data-reveal].is-visible { opacity: 1; transform: none; }
+html.no-js [data-reveal] { opacity: 1; transform: none; }
+
+/* Le Fil : les nœuds s'allument quand le Fil les atteint */
+.thread-node { transition: fill 0.6s, r 0.6s, opacity 0.6s; }
+
+/* Orbites du système planétaire */
+@keyframes orbit { from { transform: rotate(var(--a, 0deg)); } to { transform: rotate(calc(var(--a, 0deg) + 360deg)); } }
+@keyframes counter-orbit { from { transform: rotate(calc(-1 * var(--a, 0deg))); } to { transform: rotate(calc(-1 * var(--a, 0deg) - 360deg)); } }
+.orbit { transform: rotate(var(--a, 0deg)); animation: orbit var(--period, 60s) linear infinite; }
+.orbit .planet-inner { transform: rotate(calc(-1 * var(--a, 0deg))); animation: counter-orbit var(--period, 60s) linear infinite; }
+.system:hover .orbit, .system:focus-within .orbit, .system.is-zoomed .orbit,
+.system:hover .planet-inner, .system:focus-within .planet-inner, .system.is-zoomed .planet-inner { animation-play-state: paused; }
+
+/* Galaxies spirales des expériences */
+@keyframes spin { to { transform: rotate(360deg); } }
+.galaxy-spin { animation: spin 40s linear infinite; }
+
+/* Pulsation de la Singularité */
+@keyframes pulse-point {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 20px 4px rgba(255, 248, 231, 0.6); }
+  50% { transform: scale(1.6); box-shadow: 0 0 60px 16px rgba(255, 248, 231, 0.9); }
+}
+.singularity-point { animation: pulse-point 2.4s ease-in-out infinite; }
+
+/* Onde émise par le Signal */
+@keyframes wave { from { transform: scale(0.2); opacity: 0.9; } to { transform: scale(3.2); opacity: 0; } }
+.signal-wave { animation: wave 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+
+/* Ticker défilant */
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker-track { animation: ticker 60s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+
+/* Mode trou noir (easter egg) */
+@keyframes blackhole {
+  0% { transform: none; filter: none; }
+  70% { transform: scale(0.02) rotate(900deg); filter: blur(2px) brightness(2); }
+  71%, 85% { transform: scale(0) rotate(900deg); }
+  100% { transform: none; filter: none; }
+}
+.blackhole-active main, .blackhole-active footer { animation: blackhole 4.5s cubic-bezier(0.7, 0, 0.3, 1) both; transform-origin: 50% 40vh; }
+
+/* Mouvement réduit : animations remplacées par de simples fondus */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  [data-reveal] { transform: none; transition: opacity 0.6s; }
+  .orbit, .orbit .planet-inner, .galaxy-spin, .ticker-track { animation: none !important; }
+}
+
+/* Impression (mode recruteur) */
+@media print {
+  body { background: #fff; color: #111; }
+  .no-print { display: none !important; }
+}
+
+/* Décors de fond des ères (EraDecor) */
+@keyframes decor-expand { from { transform: scale(0.3); opacity: 1; } to { transform: scale(4.5); opacity: 0; } }
+.decor-expand { animation: decor-expand 6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.decor-spin { animation: spin 10s linear infinite; }
+@keyframes decor-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.decor-twinkle { animation: decor-twinkle 3.2s ease-in-out infinite; }
+@keyframes decor-draw { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+.decor-draw { stroke-dasharray: 600; animation: decor-draw 5s ease-in-out infinite alternate; }
+@keyframes decor-outward { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+.decor-outward { animation: decor-outward 4s ease-in infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .decor-expand, .decor-spin, .decor-twinkle, .decor-draw, .decor-outward { animation: none !important; }
+}
